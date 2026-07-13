@@ -1,0 +1,64 @@
+name: rag-document-assistant
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: rag-document-assistant-backend:local
+    env_file:
+      - ./backend/.env
+    environment:
+      CORS_ORIGINS: '["http://localhost:${FRONTEND_PORT:-8080}"]'
+    ports:
+      - "${BACKEND_PORT:-8001}:8000"
+    volumes:
+      - ./data:/app/data:ro
+    restart: unless-stopped
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - >-
+          import urllib.request;
+          urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health', timeout=5)
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  evaluation-worker:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: rag-document-assistant-backend:local
+    command: ["python", "-m", "app.scripts.evaluation_worker"]
+    env_file:
+      - ./backend/.env
+    volumes:
+      - ./data:/app/data:ro
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: "http://localhost:${BACKEND_PORT:-8001}/api/v1"
+    image: rag-document-assistant-frontend:local
+    ports:
+      - "${FRONTEND_PORT:-8080}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://127.0.0.1/"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 5s

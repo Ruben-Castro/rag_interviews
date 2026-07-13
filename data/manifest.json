@@ -1,0 +1,89 @@
+{
+  "corpus_name": "Synthetic Aerospace Technical Incident Corpus",
+  "version": "1.0",
+  "generated_date": "2026-07-12",
+  "license": "Synthetic content generated for the user; no real systems, events, specifications, or organizations are represented.",
+  "documents": [
+    {
+      "document_id": "SYN-AIR-001",
+      "filename": "SYN-AIR-001_Asterion_X47_Boreal_Thermal_Incident.pdf",
+      "title": "Asterion X-47 Boreal Thermal Regulation Incident",
+      "pages": 7,
+      "sections": [
+        "1. Mission and System Context",
+        "2. Anomaly Timeline",
+        "3. Diagnostic Evidence",
+        "4. Root Cause Analysis",
+        "5. Corrective Action",
+        "6. Validation and Operational Lessons"
+      ]
+    },
+    {
+      "document_id": "SYN-AIR-002",
+      "filename": "SYN-AIR-002_Meridian_M12_Phantom_Delamination.pdf",
+      "title": "Meridian M-12 Phantom Delamination Investigation",
+      "pages": 7,
+      "sections": [
+        "1. Inspection Program Context",
+        "2. Confirmation Attempts",
+        "3. Signal Investigation",
+        "4. Root Cause and Escape",
+        "5. Recovery and Model Changes",
+        "6. Validation and Program Impact"
+      ]
+    },
+    {
+      "document_id": "SYN-AIR-003",
+      "filename": "SYN-AIR-003_Helios_GSE9_Harmonic_Instability.pdf",
+      "title": "Helios GSE-9 Harmonic Instability Field Report",
+      "pages": 7,
+      "sections": [
+        "1. Equipment and Operating Scenario",
+        "2. Event Sequence",
+        "3. Diagnostic Testing",
+        "4. Root Cause and Integration Failure",
+        "5. Corrective Actions",
+        "6. Validation and Fleet Results"
+      ]
+    },
+    {
+      "document_id": "SYN-AIR-004",
+      "filename": "SYN-AIR-004_Nyx_V3_Seal_Train_Excursion.pdf",
+      "title": "Nyx V-3 Seal-Train Pressure Excursion",
+      "pages": 7,
+      "sections": [
+        "1. System Configuration and Transfer Plan",
+        "2. Pressure Excursion Timeline",
+        "3. Physical Examination",
+        "4. Causal Mechanism",
+        "5. Corrective and Preventive Measures",
+        "6. Return-to-Service Validation"
+      ]
+    }
+  ],
+  "dataset": {
+    "rows": 60,
+    "answerable_rows": 48,
+    "unanswerable_rows": 12,
+    "formats": [
+      "CSV",
+      "JSONL",
+      "XLSX"
+    ],
+    "question_types": [
+      "calculation",
+      "causal",
+      "diagnostic_reasoning",
+      "fact_retrieval",
+      "multi_fact",
+      "multi_hop",
+      "negative_fact",
+      "numerical",
+      "procedure",
+      "root_cause",
+      "temporal",
+      "temporal_numerical",
+      "unanswerable"
+    ]
+  }
+}
